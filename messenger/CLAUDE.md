@@ -39,6 +39,8 @@ Rules for any Claude session that implements this project. The specs in `docs/` 
 - `processMessage` returns `kind: "newState"` (handshake) or `kind: "applicationMessage"`.
 - fast-check 5 has no default export (`import * as fc from "fast-check"`) and `fc.assert` always returns a Promise: `await` it, or the property never fails the test.
 - TypeScript stays on 6.0.x until typescript-eslint supports 7 (decision D11). Relative imports use the `.ts` extension.
+- `createCommit` returns `consumed` (zero after 201) and `consumedOnReject` (zero after 409). Zeroing the wrong list corrupts the state you keep. Never call ts-mls directly outside `packages/protocol/src/mls.ts`: use `commitAccepted` / `commitRejected`.
+- A function that returns a Promise must not throw synchronously: make it `async` so every failure is a rejection.
 
 ## Environment
 

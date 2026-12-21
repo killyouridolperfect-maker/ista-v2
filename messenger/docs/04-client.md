@@ -141,12 +141,13 @@ async function syncOnce(): Promise<void> {
 
 **コミット**（追加・削除・鍵更新）
 
-1. `createCommit` の結果（commit・newState・newStateOnReject）を outbox に保存する。会話の状態はまだ変えない。その会話の通常送信は待たせる。
+1. `packages/protocol` の `addMembers`・`removeMembers`・`updateKeys` が返す PendingCommit（commit・newState・newStateOnReject）を outbox に保存する。会話の状態はまだ変えない。その会話の通常送信は待たせる。
 2. POST（`X-Next-Write-Hash` 付き）。
-   - 201: newState を採用して outbox を消す。Welcome があれば送る。
-   - 409: 同期して、そのエポックのコミットの本体のハッシュが自分のものと一致すれば 201 と同じ扱い（応答だけ失われたケース）。違えば newStateOnReject を採用し、勝った側のコミットを通常どおり処理してから、必要なら作り直す（最大3回）。
+   - 201: `commitAccepted` で newState を採用して outbox を消す。Welcome があれば送る。
+   - 409: 同期して、そのエポックのコミットの本体のハッシュが自分のものと一致すれば 201 と同じ扱い（応答だけ失われたケース）。違えば `commitRejected` で newStateOnReject を採用し、勝った側のコミットを通常どおり処理してから、必要なら作り直す（最大3回）。
    - 通信エラー・アプリ終了: 次回起動時に「同期 → ハッシュ照合 → 必要なら再送」を行う。
 3. 自分のコミットは自分では処理できない（MLS の仕様）。同期で戻ってきたらハッシュ照合で見分けて処理しない。
+4. `commitAccepted` と `commitRejected` は、採用しなかった側の状態が使う秘密を残し、採用した側で不要になった秘密だけを消す。どちらか一方だけを、1回だけ呼ぶ。アプリが終了して再起動したときは、保存しておいた状態を読み直して使う（メモリ上の古い状態は使わない）。
 
 ## 4.7 画面（MVP）
 

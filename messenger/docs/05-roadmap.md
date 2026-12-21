@@ -30,7 +30,7 @@
 |---|---|---|---|
 | ✅ P1-1 | モノレポの雛形。npm workspaces、TypeScript strict、vitest、eslint（リレーでは console 禁止）、CI（`.github/workflows/messenger-ci.yml`、`messenger/**` の変更で typecheck・lint・test） | CI が緑 | なし |
 | ✅ P1-2 | 身元: identity・auth-service・safety-number（02 §2.3） | 正しい証明書は通る。各フィールドの1バイト改ざん、葉の鍵の差し替え、未来の createdAt は拒否。安全番号は (A,B) と (B,A) で同じ。fast-check の往復テスト | なし |
-| P1-3 | MLS ラッパー（02 §2.2〜2.6） | スパイク12項目を本番の credential 形式で再現。不正な証明書を含む Welcome は参加失敗 | なし |
+| ✅ P1-3 | MLS ラッパー（02 §2.2〜2.6） | スパイク12項目を本番の credential 形式で再現。不正な証明書を含む Welcome は参加失敗 | なし |
 | P1-4 | メッセージ形式・招待・PoW・Padmé（02 §2.5、2.8、2.9、03 §3.6） | 往復テスト。招待リンクはホスト名16文字で160文字以内。HPKE の改ざんは拒否。パディング境界（1023/1024/1025 バイトなど） | なし |
 | P1-5 | リレーの Node 版（`SqliteStore`、Hono、MLS ヘッダーのパーサー、マイグレーション） | コミットの同時送信で201と409が1件ずつ。削除されたメンバーの旧トークンは猶予後に401。invite の2回目は410。200キューの sync。TTL 削除。`EXPLAIN QUERY PLAN` で索引を使う | なし |
 | P1-6 | リレーの Cloudflare 版（`D1Store`、`worker.ts`、`wrangler.toml`、手動承認つきデプロイ） | P1-5 と同じテストが D1 でも緑。本番 D1 でトリガーが動く。ステージングにデプロイ | Cloudflare のアカウント作成と API トークンを GitHub Secrets に登録 |

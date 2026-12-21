@@ -179,7 +179,7 @@ type ContactRequest = {
 - **どの KP が使われたか**: Welcome の `secrets[].new_member`（KeyPackageRef、RFC 9420 §12.4.3.1）と、保管中の自分の KP の参照値を照合して選ぶ。
 - **作成**: 作成者は各メンバー端末の KP を1つずつ使って `createGroup` → `createCommit({ extraProposals: adds, ratchetTreeExtension: true })` → group キューを作り（`epoch: 1`）、Welcome を最初のメッセージ（ctype 0）として書く。各メンバーには1対1の会話で `group-invite { queueId, welcomeSeq: 1 }` を送る。Welcome は各メンバーの鍵で個別に暗号化されているので、共有キューに置いてよい。
 - **途中追加**: コミットが受理されてから Welcome を group キューに書き、1対1の会話で `group-invite` を送る。コミットが 409 なら Welcome は送らない。
-- **削除**: Remove プロポーザル付きのコミット。削除された端末は「グループから削除されました」と表示する。
+- **削除**: Remove プロポーザル付きのコミット。削除された端末は、そのコミットを処理すると `removedFromGroup: true` を受け取るので（P1-3 で確認）、「グループから削除されました」と表示する。以後その端末は新しいエポックの書き込みトークンも導出できない。
 - **退出**: 自分を対象にした Remove プロポーザルを送る（MLS では自分の削除を自分でコミットできない）。受け取った端末のうち最初に動いた端末がコミットする。競合は 409 で1つに収束する。
 - **定期的な鍵更新**: 各端末は「自分の送信100件」か「前回から7日」のどちらか早い方で、空のコミット（鍵更新）を送る。侵害されても以後の内容が守られる（PCS）。
 - **管理者**（フェーズ4）: GroupContext 拡張に管理者の UIK を列挙する。管理者以外による追加・削除のコミットは、`processMessage` の callback で全員が `"reject"` する。

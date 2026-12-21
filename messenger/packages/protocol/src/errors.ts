@@ -5,8 +5,8 @@
 export class ProtocolError extends Error {
   readonly code: string;
 
-  constructor(code: string, message?: string) {
-    super(message ?? code);
+  constructor(code: string, options?: { cause?: unknown }) {
+    super(code, options);
     this.name = "ProtocolError";
     this.code = code;
   }
