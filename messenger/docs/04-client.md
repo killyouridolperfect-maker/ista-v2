@@ -55,9 +55,10 @@ messenger/
 | サーバー | hono 5.0.3、wrangler 4.176.0、@cloudflare/workers-types |
 | 端末DB | dexie 4.4.7、fake-indexeddb 6.2.9（テスト用） |
 | パスフレーズの鍵導出 | hash-wasm 4.13.0（Argon2id） |
-| 画面 | react 19.3.1、vite 8.4.4、@vitejs/plugin-react 6.3.1 |
+| 画面 | react 19.3.1、vite 8.4.5（P1-1 で固定。vitest の必須 peer）、@vitejs/plugin-react 6.3.1 |
 | QR | qrcode 1.5.4（表示）、BarcodeDetector API ＋ jsqr 1.4.0（読み取りの予備） |
 | テスト | vitest 5.1.2、fast-check 5.0.1、Playwright（環境にインストール済みのものを使う。npm で入れない） |
+| 開発ツール（P1-1 で固定） | typescript 6.0.3（理由は 00 の D11）、eslint 10.17.0、@eslint/js 10.0.1、typescript-eslint 8.76.0、@types/node 22.20.8 |
 | ネイティブ化 | @capacitor/core・cli・android 9.2.0（フェーズ3） |
 
 ## 4.3 端末内の鍵の階層

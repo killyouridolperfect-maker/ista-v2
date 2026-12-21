@@ -54,6 +54,7 @@
 | D8 | 配信順の保証 | リレーがキューごとに連番を振る。コミットは「エポックが一致する先着1件」だけ受理 | クライアント同士の合意: 実装が複雑で収束を保証しにくい |
 | D9 | 通知 | 本文なしの Web Push（後に FCM・UnifiedPush） | 本文入り通知: Apple・Google に内容が渡る |
 | D10 | 端末内の保存 | IndexedDB（Dexie）＋ AES-256-GCM。鍵はパスキーのPRF拡張かパスフレーズから導出 | 平文保存: 端末を盗まれると全履歴が流出 |
+| D11 | TypeScript の版 | 6.0.3（P1-1、2026-12-21） | 7.1.2（最新）: 型情報を使う lint（typescript-eslint 8.76.0）が TypeScript 6.1 未満にしか対応しておらず、未 await の Promise を検出できなくなる。typescript-eslint が 7 に対応したら上げる |
 
 ## やらないこと
 
