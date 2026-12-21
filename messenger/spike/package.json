@@ -1,0 +1,21 @@
+{
+  "name": "mitsu-spike",
+  "private": true,
+  "type": "module",
+  "description": "Phase 0: verify that ts-mls covers every protocol flow the messenger design depends on",
+  "scripts": {
+    "spike": "node run-node.mjs MLS_256_XWING_CHACHA20POLY1305_SHA256_Ed25519 50 && node run-node.mjs MLS_128_DHKEMX25519_AES128GCM_SHA256_Ed25519 50",
+    "spike:browser": "node run-browser.mjs MLS_256_XWING_CHACHA20POLY1305_SHA256_Ed25519 50"
+  },
+  "dependencies": {
+    "@hpke/chacha20poly1305": "1.8.1",
+    "@hpke/core": "1.10.1",
+    "@hpke/hybridkem-x-wing": "0.7.1",
+    "@noble/ciphers": "2.4.0",
+    "@noble/hashes": "2.4.0",
+    "ts-mls": "2.0.0"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2"
+  }
+}
