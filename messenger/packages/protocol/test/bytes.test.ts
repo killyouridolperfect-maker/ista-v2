@@ -1,6 +1,6 @@
 import * as fc from "fast-check";
 import { describe, expect, it } from "vitest";
-import { concatBytes, fromBase64Url, fromUtf8, toBase64Url, utf8 } from "../src/bytes.ts";
+import { bytesEqual, compareBytes, concatBytes, fromBase64Url, fromUtf8, toBase64Url, utf8 } from "../src/bytes.ts";
 import { ProtocolError } from "../src/errors.ts";
 
 describe("base64url", () => {
@@ -56,5 +56,20 @@ describe("utf8 and concat", () => {
 
   it("concatenates in order", () => {
     expect(concatBytes(new Uint8Array([1]), new Uint8Array(), new Uint8Array([2, 3]))).toEqual(new Uint8Array([1, 2, 3]));
+  });
+});
+
+describe("compareBytes and bytesEqual", () => {
+  it("order byte strings lexicographically", async () => {
+    expect(compareBytes(new Uint8Array([1, 2]), new Uint8Array([1, 3]))).toBe(-1);
+    expect(compareBytes(new Uint8Array([2]), new Uint8Array([1, 9]))).toBe(1);
+    expect(compareBytes(new Uint8Array([1]), new Uint8Array([1, 0]))).toBe(-1);
+    await fc.assert(
+      fc.property(fc.uint8Array({ maxLength: 8 }), fc.uint8Array({ maxLength: 8 }), (a, b) => {
+        expect(compareBytes(a, b) + compareBytes(b, a)).toBe(0);
+        expect(bytesEqual(a, b)).toBe(compareBytes(a, b) === 0);
+        expect(bytesEqual(a, a.slice())).toBe(true);
+      }),
+    );
   });
 });

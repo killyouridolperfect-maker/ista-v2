@@ -51,3 +51,18 @@ export function fromBase64Url(text: string): Uint8Array {
   if (toBase64Url(out) !== text) throw new ProtocolError("bad_base64url");
   return out;
 }
+
+/** Lexicographic order of byte strings (docs/02 §2.3). Not constant time: public values only. */
+export function compareBytes(a: Uint8Array, b: Uint8Array): number {
+  const n = Math.min(a.length, b.length);
+  for (let i = 0; i < n; i++) {
+    const diff = a[i]! - b[i]!;
+    if (diff !== 0) return diff < 0 ? -1 : 1;
+  }
+  return a.length === b.length ? 0 : a.length < b.length ? -1 : 1;
+}
+
+/** Equality for public values such as keys and fingerprints. Not constant time. */
+export function bytesEqual(a: Uint8Array, b: Uint8Array): boolean {
+  return a.length === b.length && compareBytes(a, b) === 0;
+}
